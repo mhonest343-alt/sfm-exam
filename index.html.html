@@ -1,0 +1,3552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SFM Computer-Based Practice Exam (CBE)</title>
+  <style>
+    /* ==================== CSS RESET & DESIGN TOKENS ==================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-header: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-mid: #cbd5e1;
+
+      --indigo-50: #eef2ff;
+      --indigo-100: #e0e7ff;
+      --indigo-200: #c7d2fe;
+      --indigo-600: #4f46e5;
+      --indigo-700: #4338ca;
+      --indigo-900: #312e81;
+
+      --emerald-50: #ecfdf5;
+      --emerald-100: #d1fae5;
+      --emerald-200: #a7f3d0;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-900: #064e3b;
+
+      --rose-50: #fff1f2;
+      --rose-100: #ffe4e6;
+      --rose-200: #fecdd3;
+      --rose-600: #e11d48;
+      --rose-700: #be123c;
+      --rose-900: #881337;
+
+      --amber-50: #fffbeb;
+      --amber-100: #fef3c7;
+      --amber-200: #fde68a;
+      --amber-500: #f59e0b;
+      --amber-700: #b45309;
+      --amber-800: #92400e;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==================== BUTTONS & BADGES ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      line-height: 1.25;
+      min-height: 40px;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      background-color: var(--indigo-600);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background-color: var(--indigo-700); }
+
+    .btn-emerald {
+      background-color: var(--emerald-600);
+      color: #ffffff;
+    }
+    .btn-emerald:hover { background-color: var(--emerald-700); }
+
+    .btn-rose {
+      background-color: var(--rose-600);
+      color: #ffffff;
+    }
+    .btn-rose:hover { background-color: var(--rose-700); }
+
+    .btn-dark {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .btn-dark:hover { background-color: #1e293b; }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--text-primary);
+      border-color: var(--border-mid);
+    }
+    .btn-outline:hover { background-color: var(--bg-subtle); }
+
+    .btn-ghost-danger {
+      background-color: transparent;
+      color: var(--text-secondary);
+    }
+    .btn-ghost-danger:hover {
+      background-color: var(--rose-50);
+      color: var(--rose-600);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      min-height: 34px;
+      border-radius: var(--radius-sm);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-indigo { background: var(--indigo-50); color: var(--indigo-700); border: 1px solid var(--indigo-200); }
+    .badge-emerald { background: var(--emerald-50); color: var(--emerald-700); border: 1px solid var(--emerald-200); }
+    .badge-rose { background: var(--rose-50); color: var(--rose-700); border: 1px solid var(--rose-200); }
+    .badge-amber { background: var(--amber-50); color: var(--amber-800); border: 1px solid var(--amber-200); }
+    .badge-slate { background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border-mid); }
+
+    /* ==================== SCREEN 1: LOGIN PORTAL ==================== */
+    #login-screen {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0f172a 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .login-card-header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 26px 28px 22px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .login-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--indigo-600), var(--emerald-600));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    .login-card-header h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .login-card-header p {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .exam-specs-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .spec-chip {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .login-card-body {
+      padding: 26px 28px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-mid);
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      background: #ffffff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--indigo-600);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+    .password-toggle-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .login-error {
+      background: var(--rose-50);
+      border: 1px solid var(--rose-200);
+      color: var(--rose-700);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+    }
+
+    .login-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .login-card-footer {
+      padding: 14px 28px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .login-footer-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ==================== SCREEN 2: TOP EXAM BAR ==================== */
+    .exam-topbar {
+      background: var(--bg-header);
+      color: #ffffff;
+      border-bottom: 1px solid #1e293b;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exam-topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-title h2 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .topbar-title span {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .candidate-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+    }
+
+    .candidate-pill strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .candidate-pill span {
+      color: #a5b4fc;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 5px 10px;
+      border-radius: var(--radius-md);
+    }
+
+    .timer-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #fbbf24;
+      min-width: 54px;
+      text-align: center;
+    }
+
+    .timer-readout.timer-urgent {
+      color: #fb7185;
+    }
+
+    .timer-ctrl-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e2e8f0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .timer-ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ==================== SCREEN 2: EXAM WORKSPACE GRID ==================== */
+    .exam-main {
+      flex: 1;
+      padding: 20px 0 36px;
+    }
+
+    .module-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .module-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border-mid);
+      background: #ffffff;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .module-pill:hover {
+      border-color: var(--indigo-600);
+      color: var(--indigo-600);
+    }
+
+    .module-pill.active {
+      background: var(--indigo-600);
+      border-color: var(--indigo-600);
+      color: #ffffff;
+    }
+
+    .cbt-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .cbt-grid {
+        grid-template-columns: minmax(0, 2.15fr) minmax(300px, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Question Stage */
+    .question-stage-header {
+      padding: 16px 22px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-meta-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-counter {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .flag-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border-mid);
+      background: #ffffff;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .flag-toggle-btn:hover {
+      border-color: var(--amber-500);
+      color: var(--amber-700);
+      background: var(--amber-50);
+    }
+
+    .flag-toggle-btn.flagged {
+      background: var(--amber-100);
+      border-color: var(--amber-500);
+      color: var(--amber-800);
+    }
+
+    .question-stage-body {
+      padding: 24px 22px;
+    }
+
+    .question-stem {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.58;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-card {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: #ffffff;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .option-card:hover {
+      border-color: var(--indigo-600);
+      background: var(--indigo-50);
+    }
+
+    .option-card.selected {
+      border-color: var(--indigo-600);
+      background: var(--indigo-50);
+      box-shadow: 0 0 0 1px var(--indigo-600);
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-mid);
+    }
+
+    .option-card.selected .option-letter {
+      background: var(--indigo-600);
+      color: #ffffff;
+      border-color: var(--indigo-600);
+    }
+
+    .option-text {
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .option-card.selected .option-text {
+      font-weight: 600;
+    }
+
+    .shortcut-hint-bar {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-mid);
+      border-radius: 5px;
+    }
+
+    .question-stage-footer {
+      padding: 15px 22px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Right Sidebar: Question Navigator */
+    .navigator-card {
+      padding: 20px;
+    }
+
+    .navigator-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .navigator-header h3 {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-light);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--emerald-600);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .status-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .status-pill-box {
+      border-radius: var(--radius-md);
+      padding: 10px 6px;
+      text-align: center;
+      border: 1px solid var(--border-light);
+    }
+
+    .status-pill-box.answered { background: var(--emerald-50); border-color: var(--emerald-200); color: var(--emerald-900); }
+    .status-pill-box.unanswered { background: var(--bg-subtle); border-color: var(--border-light); color: var(--text-primary); }
+    .status-pill-box.flagged { background: var(--amber-50); border-color: var(--amber-200); color: var(--amber-800); }
+
+    .status-pill-num {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .status-pill-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+
+    @media (min-width: 540px) and (max-width: 959px) {
+      .palette-grid {
+        grid-template-columns: repeat(10, 1fr);
+      }
+    }
+
+    .palette-btn {
+      position: relative;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border-mid);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+
+    .palette-btn:hover {
+      border-color: var(--indigo-600);
+    }
+
+    .palette-btn.answered {
+      background: var(--emerald-600);
+      border-color: var(--emerald-600);
+      color: #ffffff;
+    }
+
+    .palette-btn.flagged:not(.answered) {
+      background: var(--amber-100);
+      border-color: var(--amber-500);
+      color: var(--amber-800);
+    }
+
+    .palette-btn.current {
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--indigo-600);
+      z-index: 1;
+    }
+
+    .palette-flag-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--amber-500);
+      border: 2px solid #ffffff;
+    }
+
+    .palette-legend {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* ==================== SCREEN 3: RESULTS DASHBOARD ==================== */
+    .results-container {
+      padding: 24px 0 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .scorecard-card {
+      padding: 26px;
+    }
+
+    .scorecard-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .candidate-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .scorecard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .metrics-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .metric-card {
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      border: 1px solid var(--border-light);
+    }
+
+    .metric-card.right { background: var(--emerald-50); border-color: var(--emerald-200); }
+    .metric-card.wrong { background: var(--rose-50); border-color: var(--rose-200); }
+    .metric-card.skipped { background: var(--bg-subtle); border-color: var(--border-mid); }
+    .metric-card.score { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+
+    .metric-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-card.right .metric-label { color: var(--emerald-700); }
+    .metric-card.wrong .metric-label { color: var(--rose-700); }
+    .metric-card.skipped .metric-label { color: var(--text-secondary); }
+    .metric-card.score .metric-label { color: #94a3b8; }
+
+    .metric-value {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 6px 0 4px;
+    }
+
+    .metric-card.right .metric-value { color: var(--emerald-600); }
+    .metric-card.wrong .metric-value { color: var(--rose-600); }
+    .metric-card.skipped .metric-value { color: var(--text-primary); }
+    .metric-card.score .metric-value { color: #ffffff; }
+
+    .metric-sub {
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .metric-card.right .metric-sub { color: var(--emerald-900); }
+    .metric-card.wrong .metric-sub { color: var(--rose-900); }
+    .metric-card.skipped .metric-sub { color: var(--text-secondary); }
+    .metric-card.score .metric-sub { color: #cbd5e1; }
+
+    /* Module Breakdown */
+    .breakdown-section {
+      margin-top: 26px;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .module-breakdown-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .module-breakdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .module-breakdown-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .mod-stat-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .mod-stat-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .mod-stat-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .mod-bar-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .mod-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .mod-stat-counts {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* Diagnostic Review Section */
+    .review-card-wrapper {
+      padding: 26px;
+    }
+
+    .review-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 20px;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      gap: 4px;
+    }
+
+    .filter-tab-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .filter-tab-btn.active {
+      background: #ffffff;
+      color: var(--text-primary);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .review-item {
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      background: #ffffff;
+    }
+
+    .review-item.status-right { border-color: var(--emerald-200); }
+    .review-item.status-wrong { border-color: var(--rose-200); }
+
+    .review-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .review-q-text {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .review-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .review-opt {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .review-opt.is-correct {
+      background: var(--emerald-50);
+      border-color: var(--emerald-600);
+      color: var(--emerald-900);
+      font-weight: 600;
+    }
+
+    .review-opt.is-wrong-choice {
+      background: var(--rose-50);
+      border-color: var(--rose-600);
+      color: var(--rose-900);
+      font-weight: 600;
+    }
+
+    .review-opt-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-mid);
+      flex-shrink: 0;
+    }
+
+    .review-opt.is-correct .review-opt-letter {
+      background: var(--emerald-600);
+      color: #ffffff;
+      border-color: var(--emerald-600);
+    }
+
+    .review-opt.is-wrong-choice .review-opt-letter {
+      background: var(--rose-600);
+      color: #ffffff;
+      border-color: var(--rose-600);
+    }
+
+    .review-opt-tag {
+      margin-left: auto;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .explanation-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .explanation-box strong {
+      color: var(--text-primary);
+    }
+
+    /* ==================== MODALS (SUBMIT & INSTRUCTOR SETUP) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-dialog {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .modal-dialog.modal-lg {
+      max-width: 680px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .modal-close-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .modal-close-btn:hover {
+      background: var(--border-light);
+      color: var(--text-primary);
+    }
+
+    .modal-warning {
+      background: var(--amber-50);
+      border: 1px solid var(--amber-200);
+      color: var(--amber-800);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Instructor Modal Specifics */
+    .admin-section {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+      background: var(--bg-page);
+    }
+
+    .admin-section h4 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .inline-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .inline-form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cred-table-wrap {
+      max-height: 170px;
+      overflow-y: auto;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      margin-top: 10px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    table.data-table th, table.data-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    table.data-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-secondary);
+      position: sticky;
+      top: 0;
+    }
+
+    .toast-msg {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald-700);
+      margin-left: 8px;
+    }
+
+    /* ==================== PRINT STYLESHEET ==================== */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      #login-screen,
+      #exam-screen,
+      .exam-topbar,
+      .scorecard-actions,
+      .filter-tabs,
+      .modal-backdrop {
+        display: none !important;
+      }
+      #results-screen {
+        display: block !important;
+      }
+      .card, .review-item, .metric-card, .mod-stat-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== SCREEN 1: STUDENT LOGIN & CREDENTIAL GATE ==================== -->
+  <section id="login-screen">
+    <div class="login-card">
+      <div class="login-card-header">
+        <div class="login-brand-row">
+          <div class="brand-mark">SFM</div>
+          <div>
+            <h1 id="portal-exam-title">Strategic Financial Management (SFM) — Exam-Tested CBE Mock</h1>
+            <p>Authorized Candidate Examination Portal</p>
+          </div>
+        </div>
+        <div class="exam-specs-strip">
+          <span class="spec-chip">50 MCQs (5 Modules)</span>
+          <span class="spec-chip" id="portal-duration-chip">60 Minutes</span>
+          <span class="spec-chip" id="portal-pass-chip">Pass Mark: 50%</span>
+        </div>
+      </div>
+
+      <form id="login-form" class="login-card-body" novalidate>
+        <div id="login-error-box" class="login-error hidden" role="alert"></div>
+
+        <div class="form-group">
+          <label for="candidate-name" class="form-label">Candidate Full Name</label>
+          <input
+            type="text"
+            id="candidate-name"
+            class="form-input"
+            placeholder="e.g., Zainab Ahmed"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="student-id" class="form-label">Student ID / Username</label>
+          <input
+            type="text"
+            id="student-id"
+            class="form-input"
+            placeholder="e.g., SFM-101"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="access-password" class="form-label">Access Password</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="access-password"
+              class="form-input"
+              placeholder="Enter assigned exam password"
+              autocomplete="current-password"
+              required
+              style="padding-right: 42px;"
+            />
+            <button type="button" id="toggle-pwd-btn" class="password-toggle-btn" aria-label="Show or hide password" title="Show / Hide Password">
+              <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="login-actions">
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">
+            Verify Credentials &amp; Start Exam
+          </button>
+          <button type="button" id="demo-fill-btn" class="btn btn-outline btn-sm" style="width: 100%;">
+            Quick-Fill Demo Login (SFM-101)
+          </button>
+        </div>
+      </form>
+
+      <div class="login-card-footer">
+        <span class="login-footer-note">Protected CBE Session</span>
+        <button type="button" id="open-instructor-btn" class="btn btn-outline btn-sm">
+          Instructor Setup &amp; Credentials
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 2: COMPUTER-BASED EXAM WORKSPACE ==================== -->
+  <div id="exam-screen" class="hidden">
+    <!-- Sticky Top Exam Bar -->
+    <header class="exam-topbar">
+      <div class="container exam-topbar-inner">
+        <div class="topbar-left">
+          <div class="brand-mark" style="width: 36px; height: 36px; font-size: 0.85rem;">SFM</div>
+          <div class="topbar-title">
+            <h2 id="exam-header-title">Strategic Financial Management (SFM) — Exam-Tested CBE Mock</h2>
+            <span>Single-Choice Computer-Based Examination</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="candidate-pill" title="Logged-in Candidate">
+            <strong id="header-candidate-name">Candidate</strong>
+            <span>•</span>
+            <span id="header-student-id">SFM-101</span>
+          </div>
+
+          <div class="timer-box" aria-label="Exam Countdown Timer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="timer-display" class="timer-readout">60:00</span>
+            <button type="button" id="timer-pause-btn" class="timer-ctrl-btn">Pause</button>
+            <button type="button" id="timer-reset-btn" class="timer-ctrl-btn">Reset</button>
+          </div>
+
+          <button type="button" id="logout-btn" class="btn btn-sm" style="background: #334155; color: #f8fafc; border-color: #475569;">
+            Log Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Two-Column CBT Workspace -->
+    <main class="container exam-main">
+      <!-- Module Filter Bar -->
+      <div id="module-filter-bar" class="module-filter-bar" role="tablist" aria-label="Filter Questions by SFM Module">
+        <!-- Module pills injected via JS -->
+      </div>
+
+      <div class="cbt-grid">
+        <!-- Left/Center Question Panel -->
+        <section class="card" aria-label="Question Panel">
+          <div class="question-stage-header">
+            <div class="q-meta-group">
+              <span id="q-counter-label" class="q-counter">Question 1 of 50</span>
+              <span id="q-module-badge" class="badge badge-indigo">M&amp;A &amp; Restructuring</span>
+              <span class="badge badge-emerald">2.00 Marks</span>
+            </div>
+
+            <button type="button" id="flag-toggle-btn" class="flag-toggle-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                <line x1="4" y1="22" x2="4" y2="15"></line>
+              </svg>
+              <span id="flag-btn-label">Flag for Review</span>
+            </button>
+          </div>
+
+          <div class="question-stage-body">
+            <p id="question-stem" class="question-stem">Loading question...</p>
+
+            <div id="options-list" class="options-list" role="radiogroup" aria-labelledby="question-stem">
+              <!-- Clickable option cards rendered via JS -->
+            </div>
+
+            <div class="shortcut-hint-bar">
+              <span>Shortcuts: <kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd> select • <kbd>F</kbd> flag</span>
+              <span>Navigate: <kbd>&larr;</kbd> Prev • <kbd>&rarr;</kbd> Next</span>
+            </div>
+          </div>
+
+          <div class="question-stage-footer">
+            <div class="nav-btn-group">
+              <button type="button" id="prev-q-btn" class="btn btn-outline">
+                &larr; Previous
+              </button>
+              <button type="button" id="clear-opt-btn" class="btn btn-ghost-danger">
+                Clear Selection
+              </button>
+            </div>
+
+            <div class="nav-btn-group">
+              <button type="button" id="next-q-btn" class="btn btn-dark">
+                Next &rarr;
+              </button>
+              <button type="button" id="open-submit-modal-btn" class="btn btn-emerald">
+                Submit Exam
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Sidebar: Question Navigator Palette -->
+        <aside class="card navigator-card" aria-label="Question Navigator Palette">
+          <div class="navigator-header">
+            <h3>Question Navigator</h3>
+            <span id="navigator-progress-badge" class="badge badge-emerald">0% Complete</span>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="navigator-progress-fill" class="progress-fill"></div>
+          </div>
+
+          <div class="status-pills-grid">
+            <div class="status-pill-box answered">
+              <div id="stat-answered" class="status-pill-num">0</div>
+              <div class="status-pill-label">Answered</div>
+            </div>
+            <div class="status-pill-box unanswered">
+              <div id="stat-unanswered" class="status-pill-num">50</div>
+              <div class="status-pill-label">Unanswered</div>
+            </div>
+            <div class="status-pill-box flagged">
+              <div id="stat-flagged" class="status-pill-num">0</div>
+              <div class="status-pill-label">Flagged</div>
+            </div>
+          </div>
+
+          <div id="palette-grid" class="palette-grid">
+            <!-- Numbered buttons rendered dynamically -->
+          </div>
+
+          <div class="palette-legend">
+            <div class="legend-item">
+              <span class="legend-swatch" style="background: var(--emerald-600);"></span>
+              <span>Answered</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch" style="background: var(--amber-100); border: 1.5px solid var(--amber-500);"></span>
+              <span>Flagged</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch" style="background: #ffffff; box-shadow: inset 0 0 0 2px var(--indigo-600);"></span>
+              <span>Current</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch" style="background: var(--bg-subtle); border: 1.5px solid var(--border-mid);"></span>
+              <span>Unvisited / Open</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== SCREEN 3: POST-SUBMISSION SCORECARD & DIAGNOSTIC REVIEW ==================== -->
+  <div id="results-screen" class="hidden">
+    <header class="exam-topbar">
+      <div class="container exam-topbar-inner">
+        <div class="topbar-left">
+          <div class="brand-mark" style="width: 36px; height: 36px; font-size: 0.85rem;">SFM</div>
+          <div class="topbar-title">
+            <h2>Official CBE Performance Scorecard</h2>
+            <span id="results-header-exam-title">Strategic Financial Management (SFM) — Exam-Tested CBE Mock</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="results-logout-btn" class="btn btn-sm" style="background: #334155; color: #f8fafc; border-color: #475569;">
+            Log Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container results-container">
+      <!-- Candidate Result Banner + 4 Metric Cards + Module Accuracy -->
+      <section class="card scorecard-card">
+        <div class="scorecard-top">
+          <div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary);">Candidate Result Summary</h2>
+              <span id="result-pass-badge" class="badge badge-emerald" style="font-size: 0.8rem; padding: 4px 12px;">PASS</span>
+            </div>
+            <div class="candidate-meta-line">
+              <span><strong>Candidate:</strong> <span id="res-candidate-name">—</span></span>
+              <span>•</span>
+              <span><strong>Student ID:</strong> <span id="res-student-id">—</span></span>
+              <span>•</span>
+              <span><strong>Completed:</strong> <span id="res-timestamp">—</span></span>
+              <span>•</span>
+              <span><strong>Time Taken:</strong> <span id="res-time-taken">—</span></span>
+            </div>
+          </div>
+
+          <div class="scorecard-actions">
+            <button type="button" id="print-scorecard-btn" class="btn btn-outline btn-sm">
+              Print / Save Scorecard PDF
+            </button>
+            <button type="button" id="download-csv-btn" class="btn btn-outline btn-sm">
+              Download Result CSV
+            </button>
+            <button type="button" id="retry-wrong-btn" class="btn btn-rose btn-sm">
+              Retry Wrong Questions Only
+            </button>
+            <button type="button" id="retake-full-btn" class="btn btn-primary btn-sm">
+              Retake Full Exam
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Prominent Metric Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card right">
+            <div class="metric-label">Right Marked</div>
+            <div id="metric-right" class="metric-value">0</div>
+            <div id="metric-right-sub" class="metric-sub">0.00 Marks Earned</div>
+          </div>
+
+          <div class="metric-card wrong">
+            <div class="metric-label">Wrong Marked</div>
+            <div id="metric-wrong" class="metric-value">0</div>
+            <div class="metric-sub">Incorrect Selections</div>
+          </div>
+
+          <div class="metric-card skipped">
+            <div class="metric-label">Unattempted</div>
+            <div id="metric-unattempted" class="metric-value">0</div>
+            <div class="metric-sub">Questions Left Blank</div>
+          </div>
+
+          <div class="metric-card score">
+            <div class="metric-label">Final Percentage Score</div>
+            <div id="metric-percentage" class="metric-value">0.0%</div>
+            <div id="metric-total-marks" class="metric-sub">0 / 100 Marks</div>
+          </div>
+        </div>
+
+        <!-- Module-by-Module Accuracy Breakdown -->
+        <div class="breakdown-section">
+          <h3 class="section-subtitle">Module-by-Module Accuracy Breakdown</h3>
+          <div id="module-breakdown-grid" class="module-breakdown-grid">
+            <!-- Module cards injected dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Filterable Question-by-Question Diagnostic Review -->
+      <section class="card review-card-wrapper">
+        <div class="review-header-row">
+          <div>
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--text-primary);">Diagnostic Question-by-Question Review</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">Review your marked selections against verified SFM answers and exam explanations.</p>
+          </div>
+
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="filter-tab-btn active" data-filter="all">All (<span id="count-tab-all">50</span>)</button>
+            <button type="button" class="filter-tab-btn" data-filter="wrong">Wrong Marked (<span id="count-tab-wrong">0</span>)</button>
+            <button type="button" class="filter-tab-btn" data-filter="right">Right Marked (<span id="count-tab-right">0</span>)</button>
+            <button type="button" class="filter-tab-btn" data-filter="unattempted">Unattempted (<span id="count-tab-unattempted">0</span>)</button>
+          </div>
+        </div>
+
+        <div id="review-items-list" class="review-items-list">
+          <!-- Review cards injected dynamically -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL 1: PRE-SUBMISSION CONFIRMATION ==================== -->
+  <div id="submit-confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="submit-modal-title">Confirm Final Exam Submission</h3>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Once submitted, your answers will be locked and graded immediately.</p>
+        </div>
+        <button type="button" id="close-submit-modal-btn" class="modal-close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="status-pills-grid" style="margin: 16px 0;">
+        <div class="status-pill-box answered">
+          <div id="modal-count-answered" class="status-pill-num">0</div>
+          <div class="status-pill-label">Answered</div>
+        </div>
+        <div class="status-pill-box unanswered">
+          <div id="modal-count-unanswered" class="status-pill-num">50</div>
+          <div class="status-pill-label">Unanswered</div>
+        </div>
+        <div class="status-pill-box flagged">
+          <div id="modal-count-flagged" class="status-pill-num">0</div>
+          <div class="status-pill-label">Flagged</div>
+        </div>
+      </div>
+
+      <div id="modal-unanswered-warning" class="modal-warning hidden">
+        Notice: You still have unanswered or flagged questions. Unanswered questions earn 0 marks.
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="cancel-submit-btn" class="btn btn-outline">Return to Exam</button>
+        <button type="button" id="confirm-submit-btn" class="btn btn-emerald">Submit &amp; View Scorecard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: INSTRUCTOR SETUP & CREDENTIALS ==================== -->
+  <div id="instructor-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="instructor-modal-title">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="instructor-modal-title">Instructor Setup &amp; Credentials Console</h3>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Manage authorized student IDs, copy sharing instructions, and export attempt logs.</p>
+        </div>
+        <button type="button" id="close-instructor-modal-btn" class="modal-close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <!-- Step A: Admin PIN Gate -->
+      <div id="admin-pin-gate" class="admin-section">
+        <h4>Enter Instructor Admin PIN to Unlock</h4>
+        <div id="admin-pin-error" class="login-error hidden" style="margin-bottom: 10px;"></div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <input type="password" id="admin-pin-input" class="form-input" placeholder="Enter Admin PIN" style="max-width: 240px;" />
+          <button type="button" id="unlock-admin-btn" class="btn btn-primary">Unlock Console</button>
+        </div>
+      </div>
+
+      <!-- Step B: Unlocked Instructor Controls -->
+      <div id="admin-console-body" class="hidden">
+        <!-- 1. Add / Manage Credentials -->
+        <div class="admin-section">
+          <h4>1. Authorized Student Credentials (Saved in Browser)</h4>
+          <div class="inline-form-row">
+            <input type="text" id="new-cred-id" class="form-input" placeholder="New Student ID (e.g., SFM-106)" />
+            <input type="text" id="new-cred-pass" class="form-input" placeholder="Password (e.g., PASS2026)" />
+            <button type="button" id="add-cred-btn" class="btn btn-emerald">Add ID</button>
+          </div>
+          <div id="cred-feedback" style="font-size: 0.78rem; font-weight: 600; color: var(--emerald-700); margin-top: 6px;"></div>
+
+          <div class="cred-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Access Password</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody id="cred-table-body">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. Copy Student Invitation & Hosting Guide -->
+        <div class="admin-section">
+          <h4>2. Share Online Link &amp; Credentials with Students</h4>
+          <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 10px;">
+            To host online: rename this HTML file to <strong>index.html</strong> and drag-and-drop it onto <strong>Tiiny.host</strong>, <strong>Netlify Drop</strong>, or <strong>Cloudflare Pages</strong> to get a free HTTPS link, then share the invitation below:
+          </p>
+          <textarea id="invitation-preview" class="form-input" rows="5" readonly style="font-size: 0.78rem; background: #ffffff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;"></textarea>
+          <div style="margin-top: 8px; display: flex; align-items: center;">
+            <button type="button" id="copy-invite-btn" class="btn btn-primary btn-sm">Copy Invitation Snippet</button>
+            <span id="copy-toast" class="toast-msg hidden">Copied to clipboard!</span>
+          </div>
+        </div>
+
+        <!-- 3. Completed Student Attempt Logs -->
+        <div class="admin-section" style="margin-bottom: 0;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+            <h4 style="margin-bottom: 0;">3. Completed Exam Attempts Log (<span id="attempt-log-count">0</span>)</h4>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" id="export-logs-csv-btn" class="btn btn-outline btn-sm">Download Attempts CSV</button>
+              <button type="button" id="clear-logs-btn" class="btn btn-ghost-danger btn-sm">Clear Logs</button>
+            </div>
+          </div>
+
+          <div class="cred-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Candidate Name</th>
+                  <th>Student ID</th>
+                  <th>Score</th>
+                  <th>Right / Wrong</th>
+                  <th>Date &amp; Time</th>
+                </tr>
+              </thead>
+              <tbody id="attempt-logs-body">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INLINE CONFIGURATION, 50-MCQ BANK & EXAM ENGINE ==================== -->
+  <script>
+    "use strict";
+
+    /**
+     * =========================================================================
+     * EXAM_CONFIG: EDIT THIS OBJECT TO CUSTOMIZE EXAM TITLE, TIMER & PASSWORDS
+     * =========================================================================
+     */
+    const EXAM_CONFIG = {
+      examTitle: "Strategic Financial Management (SFM) — Exam-Tested CBE Mock",
+      durationMinutes: 60,
+      passingPercentage: 50,
+      showDemoHelper: true,
+      adminPin: "ADMIN99",
+      authorizedCredentials: {
+        "SFM-101": "EXAM2026",
+        "SFM-102": "EXAM2026",
+        "SFM-103": "EXAM2026",
+        "SFM-104": "EXAM2026",
+        "SFM-105": "EXAM2026",
+        "GUEST01": "TEST123"
+      }
+    };
+
+    const STORAGE_KEYS = {
+      CUSTOM_CREDS: "sfm_cbe_custom_credentials_v1",
+      ATTEMPT_LOGS: "sfm_cbe_attempt_logs_v1"
+    };
+
+    const MODULES = [
+      "M&A & Restructuring",
+      "Capital Structure & WACC",
+      "Dividend Policy",
+      "Capital Budgeting & CAPM",
+      "Derivatives & Intl. Finance"
+    ];
+
+    /**
+     * =========================================================================
+     * 50 EXAM-TESTED SFM MULTIPLE-CHOICE QUESTIONS (10 PER MODULE)
+     * =========================================================================
+     */
+    const QUESTION_BANK = [
+      // ==================== MODULE 1: M&A & RESTRUCTURING (Q1 - Q10) ====================
+      {
+        id: 1,
+        module: "M&A & Restructuring",
+        question: "Which term describes the acquisition of all the stock or assets of a previously public company by a small group of investors financed largely through borrowed funds secured against the target's assets?",
+        options: [
+          "Management Buy-In (MBI)",
+          "Leveraged Buyout (LBO)",
+          "Leveraged Recapitalization",
+          "Reverse Stock Split"
+        ],
+        correctIndex: 1,
+        explanation: "A Leveraged Buyout (LBO) takes a public company private using a substantial proportion of debt collateralized by the target company's own cash flows and assets."
+      },
+      {
+        id: 2,
+        module: "M&A & Restructuring",
+        question: "When a division or subsidiary of a public corporation is acquired from the parent company by a purchasing group led by the unit's incumbent executives, the transaction is called a:",
+        options: [
+          "Management Buy-In (MBI)",
+          "Management Buyout (MBO)",
+          "Hostile Tender Offer",
+          "Equity Carve-Out"
+        ],
+        correctIndex: 1,
+        explanation: "A Management Buyout (MBO) occurs when existing internal managers purchase control of the business or subsidiary they currently operate."
+      },
+      {
+        id: 3,
+        module: "M&A & Restructuring",
+        question: "In structuring the financing layers of an LBO deal, mezzanine financing is best characterized as:",
+        options: [
+          "Senior bank loans backed by first-lien fixed assets",
+          "Subordinated debt (often with equity kickers or warrants) ranking below senior debt",
+          "Risk-free short-term commercial paper",
+          "Common voting shares issued to retail investors"
+        ],
+        correctIndex: 1,
+        explanation: "Mezzanine financing bridges the gap between senior secured debt and equity; it is subordinated debt carrying higher yields and often equity warrants."
+      },
+      {
+        id: 4,
+        module: "M&A & Restructuring",
+        question: "A company that previously went private via a Leveraged Buyout and is subsequently taken public again through an IPO at a later date is referred to as a:",
+        options: [
+          "Bust-up Takeover",
+          "Reverse LBO",
+          "Spin-Off",
+          "Creeping Tender Offer"
+        ],
+        correctIndex: 1,
+        explanation: "A Reverse LBO occurs when private equity sponsors return a restructured LBO company to the public equity market to realize their investment."
+      },
+      {
+        id: 5,
+        module: "M&A & Restructuring",
+        question: "In which type of Employee Stock Ownership Plan (ESOP) does a corporation contribute a specified number of shares of its own common stock into the employee trust annually?",
+        options: [
+          "Defined Benefit Pension Plan",
+          "Stock Bonus Plan",
+          "Money Purchase Cash Plan",
+          "Non-Qualified Deferred Annuity"
+        ],
+        correctIndex: 1,
+        explanation: "Under a Stock Bonus ESOP, employer contributions are made directly in shares of the company's own stock rather than fixed cash payouts."
+      },
+      {
+        id: 6,
+        module: "M&A & Restructuring",
+        question: "Which organizational form provides investors with secondary-market liquidity by allowing partnership units to trade on an organized exchange like common stock?",
+        options: [
+          "General Partnership",
+          "Master Limited Partnership (MLP)",
+          "Sole Proprietorship",
+          "Private Family Trust"
+        ],
+        correctIndex: 1,
+        explanation: "A Master Limited Partnership (MLP) combines the pass-through tax status of a partnership with the liquidity of publicly traded units on an exchange."
+      },
+      {
+        id: 7,
+        module: "M&A & Restructuring",
+        question: "How does a 'Roll-out MLP' differ from a 'Roll-up MLP'?",
+        options: [
+          "A Roll-out MLP is formed when a corporation spins off assets into a separate publicly traded MLP, whereas a Roll-up MLP consolidates multiple existing partnerships into one",
+          "A Roll-out MLP liquidates all corporate assets for cash, whereas a Roll-up MLP issues preferred stock",
+          "A Roll-out MLP is exclusively for foreign banks, whereas a Roll-up MLP is for utilities",
+          "There is no structural difference between the two forms"
+        ],
+        correctIndex: 0,
+        explanation: "A Roll-out MLP transfers corporate assets into a new MLP to unlock undervalued asset worth and avoid double taxation; a Roll-up merges several smaller partnerships into a larger one."
+      },
+      {
+        id: 8,
+        module: "M&A & Restructuring",
+        question: "How does an 'Equity Carve-Out' differ from a corporate 'Spin-Off'?",
+        options: [
+          "An equity carve-out distributes subsidiary shares pro rata to existing shareholders with no cash raised, whereas a spin-off sells shares to the public",
+          "An equity carve-out sells a partial stake in a subsidiary to outside public investors for cash, whereas a spin-off distributes shares pro rata to existing parent shareholders",
+          "An equity carve-out dissolves the parent firm completely",
+          "A spin-off requires hostile shareholder approval"
+        ],
+        correctIndex: 1,
+        explanation: "An equity carve-out generates a cash inflow by selling subsidiary shares to the public, whereas a spin-off distributes subsidiary shares directly to existing parent stockholders."
+      },
+      {
+        id: 9,
+        module: "M&A & Restructuring",
+        question: "Richard Roll's 'Hubris Hypothesis' explains corporate takeovers by arguing that:",
+        options: [
+          "Acquisitions are motivated solely by corporate tax-loss carryforwards",
+          "Overconfident bidding managers overestimate their ability to create synergy and systematically overpay for target firms",
+          "Target shareholders lose value in every cash tender offer",
+          "Mergers occur strictly to achieve monopoly pricing power"
+        ],
+        correctIndex: 1,
+        explanation: "Roll's Hubris Hypothesis posits that managerial pride and over-optimism cause acquirers to misjudge target value and transfer wealth to target shareholders via excessive premiums."
+      },
+      {
+        id: 10,
+        module: "M&A & Restructuring",
+        question: "In hostile takeover defense terminology, what role does a 'White Squire' play compared with a 'Poison Pill'?",
+        options: [
+          "A White Squire buys a friendly non-controlling blocking stake in the target without taking over, whereas a Poison Pill grants existing shareholders discounted share rights upon a trigger threshold",
+          "A White Squire launches a hostile counter-bid against the target board, whereas a Poison Pill pays executive severance",
+          "A White Squire liquidates crown-jewel assets, whereas a Poison Pill lowers corporate debt",
+          "Both terms describe identical golden parachute contracts"
+        ],
+        correctIndex: 0,
+        explanation: "A White Squire acts as a friendly investor acquiring a large minority stake (often with a standstill agreement) to block a raider, while a Poison Pill dilutes a hostile bidder once a threshold stake is crossed."
+      },
+
+      // ==================== MODULE 2: CAPITAL STRUCTURE & WACC (Q11 - Q20) ====================
+      {
+        id: 11,
+        module: "Capital Structure & WACC",
+        question: "When computing a corporation's Weighted Average Cost of Capital (WACC) for capital budgeting, which weighting basis is theoretically superior?",
+        options: [
+          "Historical balance sheet book values of debt and equity",
+          "Current market value (or target market value) weights of debt, preferred stock, and common equity",
+          "Par values printed on share certificates and bond indentures",
+          "Equal 50% debt and 50% equity weights for all firms"
+        ],
+        correctIndex: 1,
+        explanation: "Market values reflect the current economic opportunity cost demanded by capital providers today, unlike historical accounting book values."
+      },
+      {
+        id: 12,
+        module: "Capital Structure & WACC",
+        question: "According to Myers and Majluf's Pecking Order Theory, in what sequence do managers prefer to finance new positive-NPV investments?",
+        options: [
+          "New common equity, debt, internal retained earnings",
+          "Internal retained earnings, debt, new common equity",
+          "Preferred stock, new common equity, bank loans",
+          "Debt, new common equity, internal retained earnings"
+        ],
+        correctIndex: 1,
+        explanation: "To avoid negative asymmetric-information signaling from issuing new equity, firms use internal cash flows first, issue low-risk debt second, and issue equity only as a last resort."
+      },
+      {
+        id: 13,
+        module: "Capital Structure & WACC",
+        question: "Under Modigliani and Miller Proposition I & II WITHOUT corporate taxes, as a firm increases its debt-to-equity ratio:",
+        options: [
+          "Total firm value increases and WACC falls to zero",
+          "Total firm value and WACC remain constant because the rising cost of equity exactly offsets the lower cost of debt",
+          "The cost of equity falls monotonically",
+          "Bankruptcy costs eliminate all equity value immediately"
+        ],
+        correctIndex: 1,
+        explanation: "Without taxes or friction, capital structure is irrelevant: leveraging adds financial risk to equity, raising Ke linearly so overall WACC and firm value remain unchanged."
+      },
+      {
+        id: 14,
+        module: "Capital Structure & WACC",
+        question: "Under Modigliani and Miller Proposition I WITH corporate taxes (and ignoring distress costs), why does increasing financial leverage raise total firm value?",
+        options: [
+          "Dividends become tax-deductible for the issuing corporation",
+          "Interest payments on debt are tax-deductible, creating a valuable interest tax shield (Tc × D)",
+          "Equity investors stop demanding a risk premium",
+          "Operating cash flows before tax automatically double"
+        ],
+        correctIndex: 1,
+        explanation: "In M&M with corporate taxes, V_L = V_U + (T_c × D); the present value of corporate tax savings on interest increases total firm value and reduces WACC."
+      },
+      {
+        id: 15,
+        module: "Capital Structure & WACC",
+        question: "Compared with an industry peer relying primarily on variable operating costs, a firm with high operating leverage (high fixed operating costs) will experience:",
+        options: [
+          "Lower sensitivity of EBIT to fluctuations in sales revenue",
+          "Greater percentage swings in EBIT for a given percentage change in sales volume",
+          "A lower operating break-even point",
+          "Elimination of business risk during recessions"
+        ],
+        correctIndex: 1,
+        explanation: "High fixed operating costs magnify the impact of revenue changes on operating income (EBIT), raising business risk and Degree of Operating Leverage."
+      },
+      {
+        id: 16,
+        module: "Capital Structure & WACC",
+        question: "What is a firm's Degree of Operating Leverage (DOL) exactly at its operating break-even point, and what value does DOL approach as sales expand far above break-even?",
+        options: [
+          "0 at break-even; approaches infinity at high sales",
+          "Undefined (infinite) at break-even; approaches 1.0 as sales rise far above break-even",
+          "1.0 at break-even; approaches 0 at high sales",
+          "Negative at break-even; equals the tax rate at high sales"
+        ],
+        correctIndex: 1,
+        explanation: "DOL = Contribution / EBIT. At break-even, EBIT = 0 so DOL is undefined/infinite; far above break-even, fixed costs become negligible relative to EBIT and DOL approaches 1.0."
+      },
+      {
+        id: 17,
+        module: "Capital Structure & WACC",
+        question: "Comparing two firms with identical operating assets and business risk, how does the equity beta of the leveraged firm compare with its unlevered (asset) beta?",
+        options: [
+          "Levered equity beta is lower than asset beta",
+          "Levered equity beta is greater than asset beta because debt magnifies equity return volatility",
+          "Levered equity beta equals zero",
+          "Both betas are identical regardless of debt levels"
+        ],
+        correctIndex: 1,
+        explanation: "By Hamada's equation, β_L = β_U [1 + (1 - T)(D/E)]; fixed debt service amplifies residual equity volatility, making levered beta higher than asset beta."
+      },
+      {
+        id: 18,
+        module: "Capital Structure & WACC",
+        question: "An EBIT-EPS indifference analysis chart is primarily used by financial managers to:",
+        options: [
+          "Calculate the payback period of a new factory",
+          "Compare Earnings Per Share (EPS) outcomes across alternative debt vs. equity financing plans at varying levels of EBIT",
+          "Measure foreign exchange translation exposure",
+          "Determine the slope of the Security Market Line"
+        ],
+        correctIndex: 1,
+        explanation: "EBIT-EPS analysis identifies the break-even EBIT where debt and equity financing yield identical EPS, showing which plan dominates above or below that EBIT."
+      },
+      {
+        id: 19,
+        module: "Capital Structure & WACC",
+        question: "Which of the following is NOT classified as an agency cost in corporate finance?",
+        options: [
+          "Monitoring costs (e.g., external audit fees and board oversight)",
+          "Bonding costs incurred by managers to guarantee alignment",
+          "Residual loss from suboptimal managerial decisions",
+          "Straight-line depreciation expense on factory machinery"
+        ],
+        correctIndex: 3,
+        explanation: "Jensen and Meckling define agency costs as the sum of monitoring expenditures, bonding expenditures, and residual welfare loss; depreciation is an accounting operating expense."
+      },
+      {
+        id: 20,
+        module: "Capital Structure & WACC",
+        question: "In the real world, why does a firm's WACC eventually begin to rise when financial leverage becomes excessive?",
+        options: [
+          "Corporate tax rates drop to zero at high debt ratios",
+          "Expected financial distress (bankruptcy) costs and debt-related agency costs outweigh the incremental interest tax shield",
+          "Risk-free government yields turn negative",
+          "Preferred dividends become tax-deductible"
+        ],
+        correctIndex: 1,
+        explanation: "Under Static Trade-Off Theory, beyond an optimal debt range, rising bankruptcy risk and creditor-shareholder agency conflicts drive up both Kd and Ke, pushing WACC upward."
+      },
+
+      // ==================== MODULE 3: DIVIDEND POLICY (Q21 - Q30) ====================
+      {
+        id: 21,
+        module: "Dividend Policy",
+        question: "If d₁ represents the dividend paid at t=1, P₀ represents the cum-dividend share price, and P₁ represents the ex-dividend share price, which equation illustrates Modigliani and Miller's dividend irrelevance to shareholder wealth?",
+        options: [
+          "d₁ + P₁ < P₀",
+          "d₁ + P₁ = P₀",
+          "d₁ - P₁ = P₀",
+          "P₀ - P₁ > d₁"
+        ],
+        correctIndex: 1,
+        explanation: "In frictionless markets, the share price drops by the exact amount of the dividend on the ex-dividend date (P₁ = P₀ - d₁), leaving total shareholder wealth (d₁ + P₁ = P₀) unchanged."
+      },
+      {
+        id: 22,
+        module: "Dividend Policy",
+        question: "What does Gordon and Lintner's 'Bird-in-the-Hand' theory argue regarding corporate dividend policy?",
+        options: [
+          "Investors are completely indifferent between dividends and retained earnings",
+          "Investors view current cash dividends as less risky than uncertain future capital gains, so higher payouts lower Ke and raise stock price",
+          "Firms should retain 100% of earnings to avoid personal taxes",
+          "Stock splits increase firm value more than cash dividends"
+        ],
+        correctIndex: 1,
+        explanation: "The Bird-in-the-Hand argument holds that investors discount uncertain future capital gains at a higher rate than near-term cash dividends."
+      },
+      {
+        id: 23,
+        module: "Dividend Policy",
+        question: "What policy guidance follows directly from the 'Clientele Effect' in corporate dividend decisions?",
+        options: [
+          "Companies should change their dividend payout ratio sharply every year",
+          "Companies should follow a stable, predictable dividend policy to avoid imposing transaction and tax switching costs on their attracted investor base",
+          "Companies should replace all cash dividends with scrip issues",
+          "Tax-exempt pension funds only invest in zero-dividend stocks"
+        ],
+        correctIndex: 1,
+        explanation: "Because different investor clienteles select stocks matching their income and tax preferences, frequent payout changes force costly portfolio rebalancing."
+      },
+      {
+        id: 24,
+        module: "Dividend Policy",
+        question: "Under a strict Residual Dividend Policy, if a company adheres to its target capital structure and issues new common stock during the year, what does this imply?",
+        options: [
+          "The firm paid an extra special cash dividend",
+          "No cash dividends were paid because profitable investment opportunities exhausted all internal retained earnings",
+          "The firm's debt ratio dropped to zero",
+          "Earnings per share doubled"
+        ],
+        correctIndex: 1,
+        explanation: "Under a strict residual policy, external equity is only issued after 100% of retained earnings have been consumed by positive-NPV projects, leaving zero residual cash for dividends."
+      },
+      {
+        id: 25,
+        module: "Dividend Policy",
+        question: "According to Tax Preference Theory (when long-term capital gains are taxed at lower effective rates than cash dividends and deferred until realization), investors prefer:",
+        options: [
+          "A 100% cash dividend payout ratio",
+          "Low dividend payout ratios and higher earnings retention",
+          "Monthly special cash dividends",
+          "Preference shares over common equity"
+        ],
+        correctIndex: 1,
+        explanation: "When dividends face higher immediate personal taxes than deferred capital gains, tax-sensitive investors favor earnings retention over high cash payouts."
+      },
+      {
+        id: 26,
+        module: "Dividend Policy",
+        question: "According to the Financial Signaling Hypothesis, an unexpected increase in a firm's regular cash dividend typically triggers a stock price increase because:",
+        options: [
+          "Cash dividends reduce corporate income tax liability",
+          "Cash dividends convey credible management confidence in higher permanent future earnings ('cash dividends speak louder than words')",
+          "Higher dividends eliminate systematic market risk",
+          "Shareholders prefer lower retained earnings regardless of ROI"
+        ],
+        correctIndex: 1,
+        explanation: "Because managers are reluctant to cut dividends later, raising regular dividends serves as a costly, credible signal of sustainable cash flow strength."
+      },
+      {
+        id: 27,
+        module: "Dividend Policy",
+        question: "How does a 2-for-1 stock split differ from a small stock dividend in its accounting and shareholder impact?",
+        options: [
+          "A stock split increases proportional ownership, whereas a stock dividend reduces it",
+          "A stock split increases share count by reducing par value per share without transferring retained earnings, while both leave proportional ownership unchanged",
+          "A stock split distributes corporate cash reserves to shareholders",
+          "A stock dividend doubles the company's total market capitalization"
+        ],
+        correctIndex: 1,
+        explanation: "Neither a stock split nor a stock dividend changes proportional ownership or firm value; a split reduces par value proportionally, whereas a stock dividend capitalizes retained earnings."
+      },
+      {
+        id: 28,
+        module: "Dividend Policy",
+        question: "Which share repurchase method involves the company specifying a price range, soliciting bids from shareholders for quantities and prices, and buying back shares at the lowest uniform price that fills its target block?",
+        options: [
+          "Open-market repurchase through a broker",
+          "Dutch-auction tender offer",
+          "Targeted greenmail buyback",
+          "Fixed-price rights offering"
+        ],
+        correctIndex: 1,
+        explanation: "In a Dutch-auction repurchase, shareholders submit offers within an announced price band and the firm pays the lowest single clearing price needed to acquire the desired shares."
+      },
+      {
+        id: 29,
+        module: "Dividend Policy",
+        question: "An investor buys shares of common stock on or after the ex-dividend date. Who is legally entitled to receive the upcoming declared dividend?",
+        options: [
+          "The buyer, because they hold the shares on the payment date",
+          "The seller, because once the stock goes ex-dividend, the right to the upcoming dividend stays with the seller",
+          "The brokerage firm holds the dividend in escrow",
+          "The dividend is canceled by the issuing corporation"
+        ],
+        correctIndex: 1,
+        explanation: "To receive a declared dividend, an investor must purchase the stock before the ex-dividend date so they are recorded as owner on the holder-of-record date."
+      },
+      {
+        id: 30,
+        module: "Dividend Policy",
+        question: "Which statement accurately describes a company's Sustainable Growth Rate (SGR)?",
+        options: [
+          "The maximum growth rate achievable without issuing new external equity while maintaining a constant debt-to-equity ratio",
+          "The growth rate achieved when the dividend payout ratio equals 100%",
+          "The historical inflation rate plus the risk-free treasury yield",
+          "The minimum return on assets required to cover fixed interest"
+        ],
+        correctIndex: 0,
+        explanation: "SGR = ROE × Retention Ratio (b); it measures the maximum annual expansion sustainable via internal equity retention plus proportional borrowing."
+      },
+
+      // ==================== MODULE 4: CAPITAL BUDGETING & CAPM (Q31 - Q40) ====================
+      {
+        id: 31,
+        module: "Capital Budgeting & CAPM",
+        question: "Net Present Value (NPV) and Internal Rate of Return (IRR) are guaranteed to give the exact same accept/reject decision when evaluating:",
+        options: [
+          "Mutually exclusive projects with vastly different initial scales",
+          "A single independent project with conventional cash flows (initial outflow followed only by inflows)",
+          "Projects with non-conventional cash flows that change signs multiple times",
+          "Capital-rationed projects with unequal economic lives"
+        ],
+        correctIndex: 1,
+        explanation: "For an independent project with conventional cash flows, NPV > 0 if and only if IRR > cost of capital, guaranteeing identical accept/reject decisions."
+      },
+      {
+        id: 32,
+        module: "Capital Budgeting & CAPM",
+        question: "When NPV and IRR conflict in ranking two mutually exclusive projects, why is NPV theoretically superior?",
+        options: [
+          "IRR ignores the time value of money after year 3",
+          "NPV assumes interim cash flows are reinvested at the opportunity cost of capital and measures absolute wealth creation, whereas IRR assumes reinvestment at the project's own IRR",
+          "A project can never have more than one NPV, whereas IRR requires accounting profit",
+          "NPV uses a higher discount rate for positive cash flows"
+        ],
+        correctIndex: 1,
+        explanation: "NPV assumes realistic reinvestment at the firm's cost of capital and avoids multiple-IRR anomalies caused by sign reversals."
+      },
+      {
+        id: 33,
+        module: "Capital Budgeting & CAPM",
+        question: "According to the Profitability Index (PI) decision rule, an independent investment project is acceptable when:",
+        options: [
+          "PI is greater than 1.0",
+          "PI is less than 1.0",
+          "PI equals zero",
+          "PI is less than the accounting rate of return"
+        ],
+        correctIndex: 0,
+        explanation: "PI = PV of Future Cash Inflows / Initial Investment. Whenever PI > 1.0, the present value of inflows exceeds cost, resulting in a positive NPV."
+      },
+      {
+        id: 34,
+        module: "Capital Budgeting & CAPM",
+        question: "How should flotation costs incurred when issuing new securities to finance a specific capital project be treated in NPV analysis?",
+        options: [
+          "Ignored completely because issuance fees are not operating expenses",
+          "Included as an incremental cash outflow in the initial investment cost of the project before computing NPV",
+          "Averaged over the project's life to reduce accounting depreciation",
+          "Ignored unless two projects have identical IRRs"
+        ],
+        correctIndex: 1,
+        explanation: "Corporate finance practice treats flotation costs as an upfront cash outflow added to initial investment rather than permanently inflating the ongoing WACC."
+      },
+      {
+        id: 35,
+        module: "Capital Budgeting & CAPM",
+        question: "An equity analyst is most likely to prefer a Free Cash Flow to Equity (FCFE) model over a Dividend Discount Model (DDM) when:",
+        options: [
+          "Valuing a minority stake in a regulated utility with a steady 75% dividend payout",
+          "Valuing a controlling interest in a non-dividend-paying company (or where dividends diverge significantly from cash-generating capacity)",
+          "Operating cash flows are negative throughout the entire forecast period",
+          "Dividends equal FCFE in every single year"
+        ],
+        correctIndex: 1,
+        explanation: "FCFE measures potential dividend capacity after debt service and reinvestment, making it ideal for non-dividend payers or control valuations where the buyer can set payout policy."
+      },
+      {
+        id: 36,
+        module: "Capital Budgeting & CAPM",
+        question: "When is Adjusted Present Value (APV) strongly preferred over the standard WACC-based DCF approach?",
+        options: [
+          "When the firm maintains a constant debt-to-value ratio forever",
+          "When a project's capital structure changes significantly over time or involves specific financing side effects like subsidized government loans",
+          "When the company is 100% equity-financed with zero taxes",
+          "When valuing short-term treasury bills"
+        ],
+        correctIndex: 1,
+        explanation: "APV values the project as all-equity first (Base-Case NPV) and explicitly adds the PV of financing side effects (interest tax shields, subsidies, issuance costs), handling shifting debt schedules cleanly."
+      },
+      {
+        id: 37,
+        module: "Capital Budgeting & CAPM",
+        question: "Under the Capital Asset Pricing Model (CAPM), if an all-equity project's expected return and beta coordinates plot ABOVE the Security Market Line (SML), the project is:",
+        options: [
+          "Overpriced and should be rejected",
+          "Underpriced (offering positive alpha above required return) and should be accepted",
+          "Fairly priced in equilibrium with zero NPV",
+          "Free of systematic market risk"
+        ],
+        correctIndex: 1,
+        explanation: "The SML plots required return against beta. Any asset or project plotting above the SML delivers an expected return exceeding its risk-adjusted required return (positive NPV)."
+      },
+      {
+        id: 38,
+        module: "Capital Budgeting & CAPM",
+        question: "In regression analysis of a stock's excess returns against the market index's excess returns, the slope of the Characteristic Line equals the security's:",
+        options: [
+          "Unsystematic variance",
+          "Beta (systematic risk sensitivity)",
+          "Sharpe ratio",
+          "Risk-free interest rate"
+        ],
+        correctIndex: 1,
+        explanation: "The Characteristic Line plots security excess return on the Y-axis against market excess return on the X-axis; its slope (Cov(Ri, Rm) / Var(Rm)) is Beta."
+      },
+      {
+        id: 39,
+        module: "Capital Budgeting & CAPM",
+        question: "Which portfolio performance evaluation measure divides excess return over the risk-free rate by Beta (systematic risk), making it most appropriate when evaluating a sub-portfolio that forms part of a larger diversified fund?",
+        options: [
+          "Sharpe Ratio (uses total standard deviation)",
+          "Treynor Measure (uses systematic Beta)",
+          "M-Squared (uses total standard deviation)",
+          "Payback Period"
+        ],
+        correctIndex: 1,
+        explanation: "Treynor = (Rp - Rf) / βp evaluates return per unit of systematic risk, whereas Sharpe and M-Squared divide by total standard deviation (σp)."
+      },
+      {
+        id: 40,
+        module: "Capital Budgeting & CAPM",
+        question: "An inverted (downward-sloping) yield curve—where short-term interest rates exceed long-term interest rates—most commonly foreshadows:",
+        options: [
+          "Accelerating long-term economic expansion and surging inflation",
+          "An upcoming economic slowdown / recessionary period and falling future interest rates",
+          "Massive government issuance of 30-year bonds",
+          "Elimination of default risk on corporate junk bonds"
+        ],
+        correctIndex: 1,
+        explanation: "Under Expectations Theory, an inverted yield curve reflects investor expectations that central banks will cut future short-term rates in response to an economic downturn."
+      },
+
+      // ==================== MODULE 5: DERIVATIVES & INTL. FINANCE (Q41 - Q50) ====================
+      {
+        id: 41,
+        module: "Derivatives & Intl. Finance",
+        question: "A corporate treasurer plans to borrow funds in 3 months for a 6-month loan period and fears interest rates will rise. How should the treasurer hedge using a Forward Rate Agreement (FRA)?",
+        options: [
+          "Sell a 3 v 9 FRA",
+          "Buy a 3 v 9 FRA",
+          "Buy a 3 v 6 FRA",
+          "Sell a 6 v 9 FRA"
+        ],
+        correctIndex: 1,
+        explanation: "Buying an FRA protects a borrower against rising rates; a 6-month loan starting in month 3 runs from month 3 to month 9 (3 v 9 FRA)."
+      },
+      {
+        id: 42,
+        module: "Derivatives & Intl. Finance",
+        question: "A treasury manager will have surplus cash in 3 months to place on deposit for 4 months and is worried that interest rates will fall. What FRA transaction hedges this deposit?",
+        options: [
+          "Buy a 3 v 7 FRA",
+          "Sell a 3 v 7 FRA",
+          "Buy a 3 v 4 FRA",
+          "Sell a 4 v 7 FRA"
+        ],
+        correctIndex: 1,
+        explanation: "Selling an FRA locks in a deposit/lending rate (compensating the seller if market rates drop). A 4-month deposit starting in 3 months spans months 3 to 7 (3 v 7 FRA)."
+      },
+      {
+        id: 43,
+        module: "Derivatives & Intl. Finance",
+        question: "According to European Put-Call Parity (S + P = C + PV(K)), the payoff of buying a non-dividend-paying stock can be synthetically replicated by:",
+        options: [
+          "Writing a call option and writing a put option",
+          "Buying a call option, writing (selling) a put option with the same strike and expiry, and investing PV(K)",
+          "Buying a call option and buying a put option",
+          "Writing a call option and buying a put option"
+        ],
+        correctIndex: 1,
+        explanation: "Rearranging Put-Call Parity gives S = C - P + PV(K): a long call plus a short put (and risk-free cash equal to PV of strike) replicates long stock."
+      },
+      {
+        id: 44,
+        module: "Derivatives & Intl. Finance",
+        question: "What is the maximum potential liability (loss) of an uncovered call option writer (seller)?",
+        options: [
+          "Exercise price minus option premium",
+          "Unlimited, because the underlying asset price can rise without bound",
+          "Limited strictly to the upfront option premium received",
+          "Zero"
+        ],
+        correctIndex: 1,
+        explanation: "A call writer must deliver the asset at the strike price if exercised; because stock prices have no upper ceiling, potential loss is theoretically unlimited."
+      },
+      {
+        id: 45,
+        module: "Derivatives & Intl. Finance",
+        question: "Which option position provides a payoff profile most similar to a short position in the underlying asset (profiting when prices stay flat or fall, losing when prices rise)?",
+        options: [
+          "Buying a call option",
+          "Writing (selling) a call option",
+          "Writing (selling) a put option",
+          "Buying the underlying stock on margin"
+        ],
+        correctIndex: 1,
+        explanation: "Writing a call option generates bearish/neutral exposure: the writer loses as the underlying asset price rises above the strike price."
+      },
+      {
+        id: 46,
+        module: "Derivatives & Intl. Finance",
+        question: "Which statement is TRUE regarding basis risk in futures hedging?",
+        options: [
+          "Basis risk occurs only when the spot price never changes",
+          "Basis risk arises in cross-hedging (when hedged and underlying assets differ) or when closing a hedge before expiry; a short hedger benefits from an unexpected strengthening of basis",
+          "A long hedger always benefits when basis strengthens unexpectedly",
+          "Basis risk is eliminated whenever interest rates increase"
+        ],
+        correctIndex: 1,
+        explanation: "Basis = Spot - Futures. Imperfect correlation or early hedge lifting creates basis risk; because a short hedger sells spot and buys back futures, an increase (strengthening) in Spot - Futures improves their net outcome."
+      },
+      {
+        id: 47,
+        module: "Derivatives & Intl. Finance",
+        question: "In international treasury management, which internal hedging technique consolidates intercompany receivables, payables, and debt obligations among associated subsidiaries so only net balances are transferred?",
+        options: [
+          "Leading",
+          "Lagging",
+          "Netting",
+          "Currency swap"
+        ],
+        correctIndex: 2,
+        explanation: "Netting offsets reciprocal intercompany cash flows within a multinational group, minimizing cross-border FX conversion costs and transaction exposure."
+      },
+      {
+        id: 48,
+        module: "Derivatives & Intl. Finance",
+        question: "According to the Fisher Effect in international finance:",
+        options: [
+          "Real interest rates always equal zero across developed economies",
+          "Nominal interest rates equal the required real interest rate plus the expected inflation rate",
+          "Forward exchange rates are permanently fixed by central banks",
+          "Inflation rates have no effect on nominal bond yields"
+        ],
+        correctIndex: 1,
+        explanation: "Irving Fisher's hypothesis states that nominal interest rates adjust to reflect expected inflation on top of the real rate of return: (1 + i) = (1 + r)(1 + E[π])."
+      },
+      {
+        id: 49,
+        module: "Derivatives & Intl. Finance",
+        question: "When a country's domestic currency depreciates significantly against major trading currencies, the immediate macroeconomic effects typically include:",
+        options: [
+          "Cheaper imports and reduced export competitiveness",
+          "Increased export competitiveness (exports become cheaper abroad) and upward pressure on domestic inflation (imports become more expensive)",
+          "Lower domestic inflation and an unchanged trade balance",
+          "Immediate appreciation of foreign debt burdens in foreign currency terms"
+        ],
+        correctIndex: 1,
+        explanation: "Currency depreciation boosts export price competitiveness while raising the local-currency cost of imported goods, feeding domestic inflation."
+      },
+      {
+        id: 50,
+        module: "Derivatives & Intl. Finance",
+        question: "In country risk analysis, 'transfer risk' is specifically defined as the risk that:",
+        options: [
+          "A foreign customer defaults due to local insolvency",
+          "A host government imposes capital controls prohibiting foreign currency from leaving the country regardless of its source",
+          "Interest rates fluctuate on floating-rate bank loans",
+          "A lessee fails to maintain leased industrial machinery"
+        ],
+        correctIndex: 1,
+        explanation: "Transfer risk arises when sovereign authorities restrict cross-border currency remittances (such as dividends or debt service), trapping funds inside the host nation."
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * APPLICATION STATE
+     * =========================================================================
+     */
+    const state = {
+      candidateName: "",
+      studentId: "",
+      activeModuleFilter: "ALL",
+      activeQuestions: [...QUESTION_BANK],
+      currentIndex: 0,
+      userAnswers: {},        // questionId -> selectedOptionIndex (0..3)
+      flaggedIds: new Set(),  // Set of questionIds
+      secondsRemaining: EXAM_CONFIG.durationMinutes * 60,
+      timerPaused: false,
+      timerInterval: null,
+      examStartTimestamp: null,
+      isSubmitted: false,
+      isRetryWrongMode: false,
+      reviewFilter: "all",
+      lastResultRecord: null
+    };
+
+    const OPTION_LETTERS = ["A", "B", "C", "D"];
+
+    /**
+     * =========================================================================
+     * DOM REFERENCES
+     * =========================================================================
+     */
+    const dom = {
+      // Screens
+      loginScreen: document.getElementById("login-screen"),
+      examScreen: document.getElementById("exam-screen"),
+      resultsScreen: document.getElementById("results-screen"),
+
+      // Login Screen
+      portalExamTitle: document.getElementById("portal-exam-title"),
+      portalDurationChip: document.getElementById("portal-duration-chip"),
+      portalPassChip: document.getElementById("portal-pass-chip"),
+      loginForm: document.getElementById("login-form"),
+      loginErrorBox: document.getElementById("login-error-box"),
+      candidateNameInput: document.getElementById("candidate-name"),
+      studentIdInput: document.getElementById("student-id"),
+      accessPasswordInput: document.getElementById("access-password"),
+      togglePwdBtn: document.getElementById("toggle-pwd-btn"),
+      demoFillBtn: document.getElementById("demo-fill-btn"),
+      openInstructorBtn: document.getElementById("open-instructor-btn"),
+
+      // Top Exam Bar
+      examHeaderTitle: document.getElementById("exam-header-title"),
+      headerCandidateName: document.getElementById("header-candidate-name"),
+      headerStudentId: document.getElementById("header-student-id"),
+      timerDisplay: document.getElementById("timer-display"),
+      timerPauseBtn: document.getElementById("timer-pause-btn"),
+      timerResetBtn: document.getElementById("timer-reset-btn"),
+      logoutBtn: document.getElementById("logout-btn"),
+
+      // Exam Workspace
+      moduleFilterBar: document.getElementById("module-filter-bar"),
+      qCounterLabel: document.getElementById("q-counter-label"),
+      qModuleBadge: document.getElementById("q-module-badge"),
+      flagToggleBtn: document.getElementById("flag-toggle-btn"),
+      flagBtnLabel: document.getElementById("flag-btn-label"),
+      questionStem: document.getElementById("question-stem"),
+      optionsList: document.getElementById("options-list"),
+      prevQBtn: document.getElementById("prev-q-btn"),
+      clearOptBtn: document.getElementById("clear-opt-btn"),
+      nextQBtn: document.getElementById("next-q-btn"),
+      openSubmitModalBtn: document.getElementById("open-submit-modal-btn"),
+
+      // Navigator Sidebar
+      navigatorProgressBadge: document.getElementById("navigator-progress-badge"),
+      navigatorProgressFill: document.getElementById("navigator-progress-fill"),
+      statAnswered: document.getElementById("stat-answered"),
+      statUnanswered: document.getElementById("stat-unanswered"),
+      statFlagged: document.getElementById("stat-flagged"),
+      paletteGrid: document.getElementById("palette-grid"),
+
+      // Submit Confirmation Modal
+      submitConfirmModal: document.getElementById("submit-confirm-modal"),
+      closeSubmitModalBtn: document.getElementById("close-submit-modal-btn"),
+      modalCountAnswered: document.getElementById("modal-count-answered"),
+      modalCountUnanswered: document.getElementById("modal-count-unanswered"),
+      modalCountFlagged: document.getElementById("modal-count-flagged"),
+      modalUnansweredWarning: document.getElementById("modal-unanswered-warning"),
+      cancelSubmitBtn: document.getElementById("cancel-submit-btn"),
+      confirmSubmitBtn: document.getElementById("confirm-submit-btn"),
+
+      // Results Dashboard
+      resultsHeaderExamTitle: document.getElementById("results-header-exam-title"),
+      resultsLogoutBtn: document.getElementById("results-logout-btn"),
+      resultPassBadge: document.getElementById("result-pass-badge"),
+      resCandidateName: document.getElementById("res-candidate-name"),
+      resStudentId: document.getElementById("res-student-id"),
+      resTimestamp: document.getElementById("res-timestamp"),
+      resTimeTaken: document.getElementById("res-time-taken"),
+      printScorecardBtn: document.getElementById("print-scorecard-btn"),
+      downloadCsvBtn: document.getElementById("download-csv-btn"),
+      retryWrongBtn: document.getElementById("retry-wrong-btn"),
+      retakeFullBtn: document.getElementById("retake-full-btn"),
+      metricRight: document.getElementById("metric-right"),
+      metricRightSub: document.getElementById("metric-right-sub"),
+      metricWrong: document.getElementById("metric-wrong"),
+      metricUnattempted: document.getElementById("metric-unattempted"),
+      metricPercentage: document.getElementById("metric-percentage"),
+      metricTotalMarks: document.getElementById("metric-total-marks"),
+      moduleBreakdownGrid: document.getElementById("module-breakdown-grid"),
+      filterTabBtns: document.querySelectorAll(".filter-tab-btn"),
+      countTabAll: document.getElementById("count-tab-all"),
+      countTabWrong: document.getElementById("count-tab-wrong"),
+      countTabRight: document.getElementById("count-tab-right"),
+      countTabUnattempted: document.getElementById("count-tab-unattempted"),
+      reviewItemsList: document.getElementById("review-items-list"),
+
+      // Instructor Modal
+      instructorModal: document.getElementById("instructor-modal"),
+      closeInstructorModalBtn: document.getElementById("close-instructor-modal-btn"),
+      adminPinGate: document.getElementById("admin-pin-gate"),
+      adminPinError: document.getElementById("admin-pin-error"),
+      adminPinInput: document.getElementById("admin-pin-input"),
+      unlockAdminBtn: document.getElementById("unlock-admin-btn"),
+      adminConsoleBody: document.getElementById("admin-console-body"),
+      newCredId: document.getElementById("new-cred-id"),
+      newCredPass: document.getElementById("new-cred-pass"),
+      addCredBtn: document.getElementById("add-cred-btn"),
+      credFeedback: document.getElementById("cred-feedback"),
+      credTableBody: document.getElementById("cred-table-body"),
+      invitationPreview: document.getElementById("invitation-preview"),
+      copyInviteBtn: document.getElementById("copy-invite-btn"),
+      copyToast: document.getElementById("copy-toast"),
+      attemptLogCount: document.getElementById("attempt-log-count"),
+      exportLogsCsvBtn: document.getElementById("export-logs-csv-btn"),
+      clearLogsBtn: document.getElementById("clear-logs-btn"),
+      attemptLogsBody: document.getElementById("attempt-logs-body")
+    };
+
+    /**
+     * =========================================================================
+     * CREDENTIAL & STORAGE HELPERS
+     * =========================================================================
+     */
+    function getMergedCredentials() {
+      let custom = {};
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.CUSTOM_CREDS);
+        if (raw) custom = JSON.parse(raw);
+      } catch (e) {
+        custom = {};
+      }
+      return { ...EXAM_CONFIG.authorizedCredentials, ...custom };
+    }
+
+    function saveCustomCredential(id, pass) {
+      let custom = {};
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.CUSTOM_CREDS);
+        if (raw) custom = JSON.parse(raw);
+      } catch (e) {
+        custom = {};
+      }
+      custom[id] = pass;
+      try {
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_CREDS, JSON.stringify(custom));
+      } catch (e) {
+        // Ignore storage quota issues
+      }
+    }
+
+    function getAttemptLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.ATTEMPT_LOGS);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function appendAttemptLog(record) {
+      const logs = getAttemptLogs();
+      logs.unshift(record);
+      try {
+        localStorage.setItem(STORAGE_KEYS.ATTEMPT_LOGS, JSON.stringify(logs));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /**
+     * =========================================================================
+     * SCREEN 1: LOGIN & CREDENTIAL GATE LOGIC
+     * =========================================================================
+     */
+    function initPortalConfig() {
+      dom.portalExamTitle.textContent = EXAM_CONFIG.examTitle;
+      dom.examHeaderTitle.textContent = EXAM_CONFIG.examTitle;
+      dom.resultsHeaderExamTitle.textContent = EXAM_CONFIG.examTitle;
+      dom.portalDurationChip.textContent = `${EXAM_CONFIG.durationMinutes} Minutes`;
+      dom.portalPassChip.textContent = `Pass Mark: ${EXAM_CONFIG.passingPercentage}%`;
+
+      if (!EXAM_CONFIG.showDemoHelper) {
+        dom.demoFillBtn.classList.add("hidden");
+      }
+    }
+
+    function showLoginError(msg) {
+      dom.loginErrorBox.textContent = msg;
+      dom.loginErrorBox.classList.remove("hidden");
+    }
+
+    function clearLoginError() {
+      dom.loginErrorBox.textContent = "";
+      dom.loginErrorBox.classList.add("hidden");
+    }
+
+    dom.togglePwdBtn.addEventListener("click", () => {
+      const isPassword = dom.accessPasswordInput.type === "password";
+      dom.accessPasswordInput.type = isPassword ? "text" : "password";
+    });
+
+    dom.demoFillBtn.addEventListener("click", () => {
+      clearLoginError();
+      dom.candidateNameInput.value = "Zainab Ahmed";
+      dom.studentIdInput.value = "SFM-101";
+      dom.accessPasswordInput.value = EXAM_CONFIG.authorizedCredentials["SFM-101"] || "EXAM2026";
+    });
+
+    dom.loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearLoginError();
+
+      const fullName = dom.candidateNameInput.value.trim();
+      const rawId = dom.studentIdInput.value.trim().toUpperCase();
+      const password = dom.accessPasswordInput.value.trim();
+
+      if (!fullName) {
+        showLoginError("Please enter your Candidate Full Name.");
+        dom.candidateNameInput.focus();
+        return;
+      }
+      if (!rawId) {
+        showLoginError("Please enter your assigned Student ID / Username.");
+        dom.studentIdInput.focus();
+        return;
+      }
+      if (!password) {
+        showLoginError("Please enter your Access Password.");
+        dom.accessPasswordInput.focus();
+        return;
+      }
+
+      const validCreds = getMergedCredentials();
+      const expectedPassword = validCreds[rawId];
+
+      if (!expectedPassword || expectedPassword !== password) {
+        showLoginError("Invalid Student ID or Access Password. Please check your credentials or use Quick-Fill Demo Login.");
+        return;
+      }
+
+      // Authenticated! Unlock Screen 2
+      state.candidateName = fullName;
+      state.studentId = rawId;
+      dom.headerCandidateName.textContent = fullName;
+      dom.headerStudentId.textContent = rawId;
+
+      dom.loginScreen.classList.add("hidden");
+      dom.resultsScreen.classList.add("hidden");
+      dom.examScreen.classList.remove("hidden");
+
+      startNewExamSession();
+    });
+
+    function logoutToPortal() {
+      stopTimer();
+      dom.examScreen.classList.add("hidden");
+      dom.resultsScreen.classList.add("hidden");
+      dom.submitConfirmModal.classList.add("hidden");
+      dom.loginScreen.classList.remove("hidden");
+      dom.accessPasswordInput.value = "";
+      clearLoginError();
+    }
+
+    dom.logoutBtn.addEventListener("click", logoutToPortal);
+    dom.resultsLogoutBtn.addEventListener("click", logoutToPortal);
+
+    /**
+     * =========================================================================
+     * TIMER ENGINE (60:00 WITH PAUSE / RESET & AUTO-SUBMIT AT 00:00)
+     * =========================================================================
+     */
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function formatDuration(totalSec) {
+      const safe = Math.max(0, totalSec);
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function updateTimerDisplay() {
+      dom.timerDisplay.textContent = formatDuration(state.secondsRemaining);
+      if (state.secondsRemaining <= 300) {
+        dom.timerDisplay.classList.add("timer-urgent");
+      } else {
+        dom.timerDisplay.classList.remove("timer-urgent");
+      }
+    }
+
+    function startTimer(customMinutes = null) {
+      stopTimer();
+      const mins = customMinutes !== null ? customMinutes : EXAM_CONFIG.durationMinutes;
+      state.secondsRemaining = Math.max(60, Math.round(mins * 60));
+      state.timerPaused = false;
+      dom.timerPauseBtn.textContent = "Pause";
+      updateTimerDisplay();
+
+      state.timerInterval = setInterval(() => {
+        if (state.isSubmitted || state.timerPaused) return;
+
+        state.secondsRemaining -= 1;
+        updateTimerDisplay();
+
+        if (state.secondsRemaining <= 0) {
+          stopTimer();
+          closeSubmitModal();
+          gradeAndShowResults();
+        }
+      }, 1000);
+    }
+
+    dom.timerPauseBtn.addEventListener("click", () => {
+      if (state.isSubmitted) return;
+      state.timerPaused = !state.timerPaused;
+      dom.timerPauseBtn.textContent = state.timerPaused ? "Resume" : "Pause";
+    });
+
+    dom.timerResetBtn.addEventListener("click", () => {
+      if (state.isSubmitted) return;
+      const proportionalMins = (state.activeQuestions.length / QUESTION_BANK.length) * EXAM_CONFIG.durationMinutes;
+      startTimer(proportionalMins);
+    });
+
+    /**
+     * =========================================================================
+     * SCREEN 2: EXAM WORKSPACE & NAVIGATION
+     * =========================================================================
+     */
+    function renderModuleFilterBar() {
+      dom.moduleFilterBar.innerHTML = "";
+
+      const allCount = QUESTION_BANK.length;
+      const filters = [
+        { key: "ALL", label: `All Modules (${allCount})` },
+        ...MODULES.map(mod => {
+          const count = QUESTION_BANK.filter(q => q.module === mod).length;
+          return { key: mod, label: `${mod} (${count})` };
+        })
+      ];
+
+      filters.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `module-pill ${state.activeModuleFilter === item.key ? "active" : ""}`;
+        btn.textContent = item.label;
+        btn.addEventListener("click", () => {
+          state.activeModuleFilter = item.key;
+          startNewExamSession();
+        });
+        dom.moduleFilterBar.appendChild(btn);
+      });
+    }
+
+    function startNewExamSession(customQuestions = null, isRetryWrong = false) {
+      state.isSubmitted = false;
+      state.isRetryWrongMode = isRetryWrong;
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.flaggedIds = new Set();
+      state.reviewFilter = "all";
+      state.examStartTimestamp = Date.now();
+
+      if (customQuestions && customQuestions.length > 0) {
+        state.activeQuestions = customQuestions;
+      } else if (state.activeModuleFilter === "ALL") {
+        state.activeQuestions = [...QUESTION_BANK];
+      } else {
+        state.activeQuestions = QUESTION_BANK.filter(q => q.module === state.activeModuleFilter);
+      }
+
+      dom.resultsScreen.classList.add("hidden");
+      dom.examScreen.classList.remove("hidden");
+      closeSubmitModal();
+
+      const proportionalMins = (state.activeQuestions.length / QUESTION_BANK.length) * EXAM_CONFIG.durationMinutes;
+      startTimer(proportionalMins);
+
+      renderModuleFilterBar();
+      renderQuestionStage();
+      renderPalette();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestionStage() {
+      const total = state.activeQuestions.length;
+      const q = state.activeQuestions[state.currentIndex];
+      if (!q) return;
+
+      dom.qCounterLabel.textContent = `Question ${state.currentIndex + 1} of ${total}`;
+      dom.qModuleBadge.textContent = q.module;
+      dom.questionStem.textContent = `${state.currentIndex + 1}. ${q.question}`;
+
+      // Flag toggle state
+      const isFlagged = state.flaggedIds.has(q.id);
+      dom.flagToggleBtn.classList.toggle("flagged", isFlagged);
+      dom.flagBtnLabel.textContent = isFlagged ? "Flagged for Review" : "Flag for Review";
+
+      // Options list
+      const selectedIdx = state.userAnswers[q.id];
+      dom.optionsList.innerHTML = "";
+
+      q.options.forEach((optText, idx) => {
+        const isSelected = selectedIdx === idx;
+        const optBtn = document.createElement("button");
+        optBtn.type = "button";
+        optBtn.setAttribute("role", "radio");
+        optBtn.setAttribute("aria-checked", isSelected ? "true" : "false");
+        optBtn.className = `option-card ${isSelected ? "selected" : ""}`;
+
+        optBtn.innerHTML = `
+          <span class="option-letter">${OPTION_LETTERS[idx]}</span>
+          <span class="option-text">${escapeHTML(optText)}</span>
+        `;
+
+        optBtn.addEventListener("click", () => selectOption(idx));
+        dom.optionsList.appendChild(optBtn);
+      });
+
+      // Navigation buttons
+      dom.prevQBtn.disabled = state.currentIndex === 0;
+      dom.nextQBtn.disabled = state.currentIndex === total - 1;
+      dom.clearOptBtn.disabled = selectedIdx === undefined;
+    }
+
+    function renderPalette() {
+      const total = state.activeQuestions.length;
+      const answeredCount = Object.keys(state.userAnswers).length;
+      const unansweredCount = total - answeredCount;
+      const flaggedCount = state.flaggedIds.size;
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+      dom.statAnswered.textContent = answeredCount;
+      dom.statUnanswered.textContent = unansweredCount;
+      dom.statFlagged.textContent = flaggedCount;
+      dom.navigatorProgressBadge.textContent = `${pct}% Complete`;
+      dom.navigatorProgressFill.style.width = `${pct}%`;
+
+      dom.paletteGrid.innerHTML = "";
+
+      state.activeQuestions.forEach((q, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        const isAnswered = state.userAnswers[q.id] !== undefined;
+        const isFlagged = state.flaggedIds.has(q.id);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "palette-btn";
+        if (isAnswered) btn.classList.add("answered");
+        if (isFlagged) btn.classList.add("flagged");
+        if (isCurrent) btn.classList.add("current");
+
+        btn.textContent = idx + 1;
+        btn.title = `Question ${idx + 1}${isAnswered ? " • Answered" : ""}${isFlagged ? " • Flagged" : ""}`;
+
+        if (isFlagged) {
+          const dot = document.createElement("span");
+          dot.className = "palette-flag-dot";
+          btn.appendChild(dot);
+        }
+
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          renderQuestionStage();
+          renderPalette();
+        });
+
+        dom.paletteGrid.appendChild(btn);
+      });
+    }
+
+    function selectOption(idx) {
+      if (state.isSubmitted) return;
+      const q = state.activeQuestions[state.currentIndex];
+      if (!q) return;
+      state.userAnswers[q.id] = idx;
+      renderQuestionStage();
+      renderPalette();
+    }
+
+    function clearSelection() {
+      if (state.isSubmitted) return;
+      const q = state.activeQuestions[state.currentIndex];
+      if (!q) return;
+      delete state.userAnswers[q.id];
+      renderQuestionStage();
+      renderPalette();
+    }
+
+    function toggleFlag() {
+      if (state.isSubmitted) return;
+      const q = state.activeQuestions[state.currentIndex];
+      if (!q) return;
+      if (state.flaggedIds.has(q.id)) {
+        state.flaggedIds.delete(q.id);
+      } else {
+        state.flaggedIds.add(q.id);
+      }
+      renderQuestionStage();
+      renderPalette();
+    }
+
+    function goPreviousQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuestionStage();
+        renderPalette();
+      }
+    }
+
+    function goNextQuestion() {
+      if (state.currentIndex < state.activeQuestions.length - 1) {
+        state.currentIndex += 1;
+        renderQuestionStage();
+        renderPalette();
+      }
+    }
+
+    dom.flagToggleBtn.addEventListener("click", toggleFlag);
+    dom.clearOptBtn.addEventListener("click", clearSelection);
+    dom.prevQBtn.addEventListener("click", goPreviousQuestion);
+    dom.nextQBtn.addEventListener("click", goNextQuestion);
+
+    // Pre-Submission Modal
+    function openSubmitModal() {
+      const total = state.activeQuestions.length;
+      const answeredCount = Object.keys(state.userAnswers).length;
+      const unansweredCount = total - answeredCount;
+      const flaggedCount = state.flaggedIds.size;
+
+      dom.modalCountAnswered.textContent = answeredCount;
+      dom.modalCountUnanswered.textContent = unansweredCount;
+      dom.modalCountFlagged.textContent = flaggedCount;
+
+      if (unansweredCount > 0 || flaggedCount > 0) {
+        dom.modalUnansweredWarning.classList.remove("hidden");
+      } else {
+        dom.modalUnansweredWarning.classList.add("hidden");
+      }
+
+      dom.submitConfirmModal.classList.remove("hidden");
+    }
+
+    function closeSubmitModal() {
+      dom.submitConfirmModal.classList.add("hidden");
+    }
+
+    dom.openSubmitModalBtn.addEventListener("click", openSubmitModal);
+    dom.closeSubmitModalBtn.addEventListener("click", closeSubmitModal);
+    dom.cancelSubmitBtn.addEventListener("click", closeSubmitModal);
+    dom.confirmSubmitBtn.addEventListener("click", gradeAndShowResults);
+
+    /**
+     * =========================================================================
+     * SCREEN 3: GRADING ENGINE & SCORECARD DASHBOARD
+     * =========================================================================
+     */
+    function gradeAndShowResults() {
+      stopTimer();
+      state.isSubmitted = true;
+      closeSubmitModal();
+
+      const total = state.activeQuestions.length;
+      let rightCount = 0;
+      let wrongCount = 0;
+      let unattemptedCount = 0;
+
+      const moduleStats = {};
+
+      state.activeQuestions.forEach(q => {
+        if (!moduleStats[q.module]) {
+          moduleStats[q.module] = { total: 0, right: 0, wrong: 0, unattempted: 0 };
+        }
+        moduleStats[q.module].total += 1;
+
+        const chosen = state.userAnswers[q.id];
+        if (chosen === undefined) {
+          unattemptedCount += 1;
+          moduleStats[q.module].unattempted += 1;
+        } else if (chosen === q.correctIndex) {
+          rightCount += 1;
+          moduleStats[q.module].right += 1;
+        } else {
+          wrongCount += 1;
+          moduleStats[q.module].wrong += 1;
+        }
+      });
+
+      const marksPerQuestion = 2;
+      const earnedMarks = rightCount * marksPerQuestion;
+      const maxMarks = total * marksPerQuestion;
+      const percentage = total > 0 ? Number(((rightCount / total) * 100).toFixed(1)) : 0;
+      const isPassed = percentage >= EXAM_CONFIG.passingPercentage;
+
+      // Time Taken calculation
+      const elapsedSeconds = state.examStartTimestamp
+        ? Math.max(1, Math.round((Date.now() - state.examStartTimestamp) / 1000))
+        : 0;
+      const timeTakenFormatted = formatDuration(elapsedSeconds);
+      const completionDateStr = new Date().toLocaleString();
+
+      // Store attempt log in localStorage
+      const attemptRecord = {
+        candidateName: state.candidateName,
+        studentId: state.studentId,
+        totalQuestions: total,
+        rightCount,
+        wrongCount,
+        unattemptedCount,
+        percentage: `${percentage.toFixed(1)}%`,
+        status: isPassed ? "PASS" : "FAIL",
+        timeTaken: timeTakenFormatted,
+        completedAt: completionDateStr
+      };
+      state.lastResultRecord = attemptRecord;
+      appendAttemptLog(attemptRecord);
+
+      // Populate Scorecard Banner
+      dom.resCandidateName.textContent = state.candidateName;
+      dom.resStudentId.textContent = state.studentId;
+      dom.resTimestamp.textContent = completionDateStr;
+      dom.resTimeTaken.textContent = timeTakenFormatted;
+
+      if (isPassed) {
+        dom.resultPassBadge.textContent = `PASS (${EXAM_CONFIG.passingPercentage}% Required)`;
+        dom.resultPassBadge.className = "badge badge-emerald";
+      } else {
+        dom.resultPassBadge.textContent = `FAIL (${EXAM_CONFIG.passingPercentage}% Required)`;
+        dom.resultPassBadge.className = "badge badge-rose";
+      }
+
+      // Populate 4 Metric Cards
+      dom.metricRight.textContent = rightCount;
+      dom.metricRightSub.textContent = `${earnedMarks.toFixed(2)} Marks Earned`;
+      dom.metricWrong.textContent = wrongCount;
+      dom.metricUnattempted.textContent = unattemptedCount;
+      dom.metricPercentage.textContent = `${percentage.toFixed(1)}%`;
+      dom.metricTotalMarks.textContent = `${earnedMarks} / ${maxMarks} Marks`;
+
+      // Show/Hide Retry Wrong button
+      const wrongOrSkipped = state.activeQuestions.filter(q => state.userAnswers[q.id] !== q.correctIndex);
+      dom.retryWrongBtn.classList.toggle("hidden", wrongOrSkipped.length === 0);
+
+      // Render Module Breakdown Cards
+      dom.moduleBreakdownGrid.innerHTML = "";
+      Object.entries(moduleStats).forEach(([modName, stats]) => {
+        const acc = stats.total > 0 ? Math.round((stats.right / stats.total) * 100) : 0;
+        const barColor = acc >= 70 ? "var(--emerald-600)" : acc >= 50 ? "var(--amber-500)" : "var(--rose-600)";
+
+        const card = document.createElement("div");
+        card.className = "mod-stat-card";
+        card.innerHTML = `
+          <div class="mod-stat-top">
+            <span class="mod-stat-name">${escapeHTML(modName)}</span>
+            <span class="badge badge-slate">${acc}%</span>
+          </div>
+          <div class="mod-bar-track">
+            <div class="mod-bar-fill" style="width: ${acc}%; background: ${barColor};"></div>
+          </div>
+          <div class="mod-stat-counts">
+            <span style="color: var(--emerald-700);">Right: ${stats.right}/${stats.total}</span>
+            <span style="color: var(--rose-700);">Wrong: ${stats.wrong}</span>
+            <span>Skipped: ${stats.unattempted}</span>
+          </div>
+        `;
+        dom.moduleBreakdownGrid.appendChild(card);
+      });
+
+      // Update Review Tabs
+      dom.countTabAll.textContent = total;
+      dom.countTabWrong.textContent = wrongCount;
+      dom.countTabRight.textContent = rightCount;
+      dom.countTabUnattempted.textContent = unattemptedCount;
+
+      setReviewFilter("all");
+
+      // Switch Screen
+      dom.examScreen.classList.add("hidden");
+      dom.resultsScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setReviewFilter(filterKey) {
+      state.reviewFilter = filterKey;
+      dom.filterTabBtns.forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-filter") === filterKey);
+      });
+      renderReviewItems();
+    }
+
+    function renderReviewItems() {
+      dom.reviewItemsList.innerHTML = "";
+
+      const filtered = state.activeQuestions
+        .map((q, idx) => ({ q, index: idx }))
+        .filter(({ q }) => {
+          const chosen = state.userAnswers[q.id];
+          if (state.reviewFilter === "right") return chosen === q.correctIndex;
+          if (state.reviewFilter === "wrong") return chosen !== undefined && chosen !== q.correctIndex;
+          if (state.reviewFilter === "unattempted") return chosen === undefined;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        dom.reviewItemsList.innerHTML = `
+          <div style="text-align: center; padding: 32px 16px; background: var(--bg-subtle); border-radius: var(--radius-md); color: var(--text-muted); font-weight: 600;">
+            No questions fall under this filter category.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(({ q, index }) => {
+        const chosen = state.userAnswers[q.id];
+        const isUnattempted = chosen === undefined;
+        const isCorrect = chosen === q.correctIndex;
+
+        let statusClass = "";
+        let badgeHTML = "";
+        if (isUnattempted) {
+          badgeHTML = `<span class="badge badge-slate">Unattempted (0.00)</span>`;
+        } else if (isCorrect) {
+          statusClass = "status-right";
+          badgeHTML = `<span class="badge badge-emerald">Right Marked (+2.00)</span>`;
+        } else {
+          statusClass = "status-wrong";
+          badgeHTML = `<span class="badge badge-rose">Wrong Marked (0.00)</span>`;
+        }
+
+        const optionsMarkup = q.options.map((optText, idx) => {
+          const isTargetCorrect = idx === q.correctIndex;
+          const isUserWrong = idx === chosen && !isTargetCorrect;
+
+          let optClass = "review-opt";
+          let tagText = "";
+          if (isTargetCorrect) {
+            optClass += " is-correct";
+            tagText = `<span class="review-opt-tag" style="color: var(--emerald-700);">Correct Answer</span>`;
+          } else if (isUserWrong) {
+            optClass += " is-wrong-choice";
+            tagText = `<span class="review-opt-tag" style="color: var(--rose-700);">Your Selection</span>`;
+          }
+
+          return `
+            <div class="${optClass}">
+              <span class="review-opt-letter">${OPTION_LETTERS[idx]}</span>
+              <span>${escapeHTML(optText)}</span>
+              ${tagText}
+            </div>
+          `;
+        }).join("");
+
+        const article = document.createElement("article");
+        article.className = `review-item ${statusClass}`;
+        article.innerHTML = `
+          <div class="review-item-head">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <strong style="font-size: 0.92rem;">Q${index + 1}.</strong>
+              <span class="badge badge-indigo">${escapeHTML(q.module)}</span>
+            </div>
+            ${badgeHTML}
+          </div>
+          <p class="review-q-text">${escapeHTML(q.question)}</p>
+          <div class="review-options">${optionsMarkup}</div>
+          <div class="explanation-box">
+            <strong>Exam Explanation:</strong> ${escapeHTML(q.explanation)}
+          </div>
+        `;
+        dom.reviewItemsList.appendChild(article);
+      });
+    }
+
+    dom.filterTabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        setReviewFilter(btn.getAttribute("data-filter"));
+      });
+    });
+
+    // Results Action Buttons
+    dom.printScorecardBtn.addEventListener("click", () => {
+      window.print();
+    });
+
+    dom.downloadCsvBtn.addEventListener("click", () => {
+      if (!state.lastResultRecord) return;
+      const r = state.lastResultRecord;
+      const rows = [
+        ["Exam Title", "Candidate Name", "Student ID", "Total Questions", "Right Marked", "Wrong Marked", "Unattempted", "Percentage Score", "Status", "Time Taken", "Completed At"],
+        [EXAM_CONFIG.examTitle, r.candidateName, r.studentId, r.totalQuestions, r.rightCount, r.wrongCount, r.unattemptedCount, r.percentage, r.status, r.timeTaken, r.completedAt]
+      ];
+      downloadCSVFile(rows, `SFM_Scorecard_${r.studentId}.csv`);
+    });
+
+    dom.retryWrongBtn.addEventListener("click", () => {
+      const missed = state.activeQuestions.filter(q => state.userAnswers[q.id] !== q.correctIndex);
+      if (missed.length > 0) {
+        startNewExamSession(missed, true);
+      }
+    });
+
+    dom.retakeFullBtn.addEventListener("click", () => {
+      state.activeModuleFilter = "ALL";
+      startNewExamSession();
+    });
+
+    function downloadCSVFile(rows, filename) {
+      const csvContent = rows
+        .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    /**
+     * =========================================================================
+     * INSTRUCTOR SETUP & CREDENTIALS MODAL
+     * =========================================================================
+     */
+    function openInstructorModal() {
+      dom.adminPinInput.value = "";
+      dom.adminPinError.classList.add("hidden");
+      dom.adminPinGate.classList.remove("hidden");
+      dom.adminConsoleBody.classList.add("hidden");
+      dom.instructorModal.classList.remove("hidden");
+      dom.adminPinInput.focus();
+    }
+
+    function closeInstructorModal() {
+      dom.instructorModal.classList.add("hidden");
+    }
+
+    function renderInstructorConsole() {
+      const merged = getMergedCredentials();
+      const builtInKeys = new Set(Object.keys(EXAM_CONFIG.authorizedCredentials));
+
+      // Populate Credentials Table
+      dom.credTableBody.innerHTML = "";
+      const credLines = [];
+      Object.entries(merged).forEach(([id, pass]) => {
+        credLines.push(`• Student ID: ${id} | Password: ${pass}`);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${escapeHTML(id)}</strong></td>
+          <td><code>${escapeHTML(pass)}</code></td>
+          <td>${builtInKeys.has(id) ? '<span class="badge badge-slate">Default</span>' : '<span class="badge badge-emerald">Added</span>'}</td>
+        `;
+        dom.credTableBody.appendChild(tr);
+      });
+
+      // Populate Invitation Snippet
+      const currentLink = window.location.href.startsWith("http")
+        ? window.location.href
+        : "[Insert your Tiiny.host / Netlify / Cloudflare Pages HTTPS link here]";
+
+      dom.invitationPreview.value =
+        `Exam: ${EXAM_CONFIG.examTitle}\n` +
+        `Exam Portal Link: ${currentLink}\n` +
+        `Duration: ${EXAM_CONFIG.durationMinutes} Minutes | Questions: 50 MCQs | Pass Mark: ${EXAM_CONFIG.passingPercentage}%\n\n` +
+        `Authorized Login Credentials:\n` +
+        credLines.join("\n");
+
+      // Populate Attempt Logs Table
+      const logs = getAttemptLogs();
+      dom.attemptLogCount.textContent = logs.length;
+      dom.attemptLogsBody.innerHTML = "";
+
+      if (logs.length === 0) {
+        dom.attemptLogsBody.innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 14px;">
+              No completed exam attempts recorded in this browser yet.
+            </td>
+          </tr>
+        `;
+      } else {
+        logs.forEach(log => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${escapeHTML(log.candidateName)}</strong></td>
+            <td>${escapeHTML(log.studentId)}</td>
+            <td><strong>${escapeHTML(log.percentage)}</strong> (${escapeHTML(log.status)})</td>
+            <td>${log.rightCount} Right / ${log.wrongCount} Wrong</td>
+            <td>${escapeHTML(log.completedAt)}</td>
+          `;
+          dom.attemptLogsBody.appendChild(tr);
+        });
+      }
+    }
+
+    dom.openInstructorBtn.addEventListener("click", openInstructorModal);
+    dom.closeInstructorModalBtn.addEventListener("click", closeInstructorModal);
+
+    dom.unlockAdminBtn.addEventListener("click", () => {
+      const enteredPin = dom.adminPinInput.value.trim();
+      if (enteredPin === EXAM_CONFIG.adminPin) {
+        dom.adminPinError.classList.add("hidden");
+        dom.adminPinGate.classList.add("hidden");
+        dom.adminConsoleBody.classList.remove("hidden");
+        renderInstructorConsole();
+      } else {
+        dom.adminPinError.textContent = "Incorrect Instructor Admin PIN.";
+        dom.adminPinError.classList.remove("hidden");
+      }
+    });
+
+    dom.adminPinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        dom.unlockAdminBtn.click();
+      }
+    });
+
+    dom.addCredBtn.addEventListener("click", () => {
+      const newId = dom.newCredId.value.trim().toUpperCase();
+      const newPass = dom.newCredPass.value.trim();
+      if (!newId || !newPass) {
+        dom.credFeedback.style.color = "var(--rose-700)";
+        dom.credFeedback.textContent = "Please enter both a Student ID and Password.";
+        return;
+      }
+      saveCustomCredential(newId, newPass);
+      dom.newCredId.value = "";
+      dom.newCredPass.value = "";
+      dom.credFeedback.style.color = "var(--emerald-700)";
+      dom.credFeedback.textContent = `Saved credentials for ${newId}.`;
+      renderInstructorConsole();
+    });
+
+    dom.copyInviteBtn.addEventListener("click", () => {
+      dom.invitationPreview.select();
+      dom.invitationPreview.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        dom.copyToast.classList.remove("hidden");
+        setTimeout(() => dom.copyToast.classList.add("hidden"), 2500);
+      } catch (e) {
+        // Fallback ignored
+      }
+    });
+
+    dom.exportLogsCsvBtn.addEventListener("click", () => {
+      const logs = getAttemptLogs();
+      if (logs.length === 0) return;
+      const rows = [
+        ["Candidate Name", "Student ID", "Total Questions", "Right Marked", "Wrong Marked", "Unattempted", "Percentage Score", "Status", "Time Taken", "Completed At"],
+        ...logs.map(l => [l.candidateName, l.studentId, l.totalQuestions, l.rightCount, l.wrongCount, l.unattemptedCount, l.percentage, l.status, l.timeTaken, l.completedAt])
+      ];
+      downloadCSVFile(rows, "SFM_All_Student_Attempts.csv");
+    });
+
+    dom.clearLogsBtn.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEYS.ATTEMPT_LOGS);
+      } catch (e) {
+        // Ignore
+      }
+      renderInstructorConsole();
+    });
+
+    /**
+     * =========================================================================
+     * KEYBOARD SHORTCUTS (ACTIVE EXAM SCREEN ONLY)
+     * =========================================================================
+     */
+    document.addEventListener("keydown", (e) => {
+      if (dom.examScreen.classList.contains("hidden")) return;
+      if (!dom.submitConfirmModal.classList.contains("hidden")) {
+        if (e.key === "Escape") closeSubmitModal();
+        return;
+      }
+      if (state.isSubmitted) return;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+
+      const key = e.key.toUpperCase();
+      if (key === "A" || key === "1") {
+        e.preventDefault();
+        selectOption(0);
+      } else if (key === "B" || key === "2") {
+        e.preventDefault();
+        selectOption(1);
+      } else if (key === "C" || key === "3") {
+        e.preventDefault();
+        selectOption(2);
+      } else if (key === "D" || key === "4") {
+        e.preventDefault();
+        selectOption(3);
+      } else if (key === "F") {
+        e.preventDefault();
+        toggleFlag();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goPreviousQuestion();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goNextQuestion();
+      }
+    });
+
+    // Initialize Portal on Load
+    window.addEventListener("DOMContentLoaded", () => {
+      initPortalConfig();
+    });
+  </script>
+</body>
+</html>
